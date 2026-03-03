@@ -1,0 +1,374 @@
+<!DOCTYPE HTML>
+<html lang="sk" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="author" content="Andrii Rytskyi" />
+    <link rel="stylesheet" href="css/normalize.css" />
+    <link rel="stylesheet" href="css/skoda-style.css" media="screen"/>
+    <link rel="stylesheet" type="text/css" href="css/printStyle.css" media="print">
+
+    <title>Autosalon Škoda - Blog</title>
+</head>
+
+<body>
+<header>
+    <h1>Autosalon Škoda - Blog</h1>
+    <p>Všetko o histórii, súčasnosti a budúcnosti značky Škoda</p>
+    <div class="menu">
+        <button id="menuTitle">Menu</button>
+        <nav id="menuIts" class="menu mnHide">
+            <a href="#welcome">Úvod</a>
+            <a href="#articles">Články</a>
+            <a href="#opinions">Názory návštevníkov</a>
+            <a href="#addOpinion">Pridať názor</a>
+            <!-- Added: link to insert new article -->
+            <a href="#artInsert">Pridať článok</a>
+        </nav>
+    </div>
+    <div class="auth-section" style="margin-top: 10px; text-align: right; padding-right: 20px;">
+        <div id="g_id_onload"
+             data-client_id="210415529884-56n2oqfmahpllru1tg9r0vul8f5j87b9.apps.googleusercontent.com"
+             data-context="signin"
+             data-ux_mode="popup"
+             data-callback="handleCredentialResponse"
+             data-auto_prompt="false">
+        </div>
+        <div class="g_id_signin"
+             data-type="standard"
+             data-shape="rectangular"
+             data-theme="outline"
+             data-text="signin_with"
+             data-size="large"
+             data-width="250"
+             data-logo_alignment="left">
+        </div>
+
+        <div id="user-info" style="display: none; align-items: center; justify-content: flex-end; gap: 10px;">
+            <img id="user-pic" src="https://via.placeholder.com/32" alt="Avatar" style="width: 32px; height: 32px; border-radius: 50%;">
+            <span id="user-name" style="font-weight: bold;"></span>
+            <button onclick="signOut()" style="cursor: pointer; padding: 5px 10px;">Odhlásiť</button>
+        </div>
+    </div>
+    <script src="https://accounts.google.com/gsi/client"></script>
+
+
+</header>
+
+<main id="router-view">
+</main>
+
+
+
+<footer>
+    Andrii Rytskyi © 2025 | <a href="mailto:andrii.rytskyi@student.tuke.sk">andrii.rytskyi@student.tuke.sk</a>
+</footer>
+
+<!-- Mustache šablóny -->
+<script id="template-welcome" type="text/template">
+    <article>
+        <h2>Vitajte v blogu o značke Škoda</h2>
+        <p>Tento blog sa venuje histórii, súčasným modelom a budúcnosti elektromobility značky Škoda Auto.</p>
+        <p>Nájdete tu zaujímavé články, technické údaje a priestor pre vaše názory.</p>
+        <canvas id="skodaText" width="400" height="120"></canvas>
+    </article>
+</script>
+
+<script id="template-article" type="text/template">
+    <article class="article-detail">
+        <h2>{{title}}</h2>
+        <p><strong>Autor:</strong> {{author}} | {{dateCreated}}</p>
+
+        {{#imageLink}}
+        <figure class="article-figure">
+            <img src="{{imageLink}}" alt="{{title}}">
+            {{#imageCaption}}<figcaption>{{imageCaption}}</figcaption>{{/imageCaption}}
+        </figure>
+        {{/imageLink}}
+
+        <div>{{{content}}}</div> <!-- {{{ }}} pre bezpečné renderovanie HTML -->
+        <div class="article-actions">
+            <a href="{{backLink}}" class="btn">Back</a>
+            <a href="{{editLink}}" class="btn">Edit</a>
+            <a href="{{deleteLink}}" class="btn">Delete</a>
+        </div>
+
+        <!-- Comments section -->
+        <section class="article-comments" aria-labelledby="commentsHeading">
+            <h3 id="commentsHeading">Komentáre</h3>
+            <div class="comments-list" id="commentsList">
+                <!-- comments will be injected here -->
+            </div>
+
+            <div class="comments-controls">
+                <button id="btnAddComment" class="btn">Pridať komentár</button>
+            </div>
+
+            <form id="commentForm" class="comment-form" style="display:none; margin-top:1em;">
+                <div class="form-group">
+                    <label for="commentName">Meno <span class="required">*</span></label>
+                    <input type="text" id="commentName" required placeholder="Vaše meno">
+                </div>
+                <div class="form-group">
+                    <label for="commentEmail">E-mail (voliteľné)</label>
+                    <input type="email" id="commentEmail" placeholder="you@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="commentText">Komentár <span class="required">*</span></label>
+                    <textarea id="commentText" rows="4" required placeholder="Napíšte komentár..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Odoslať komentár</button>
+                    <button type="button" id="btnCancelComment" class="btn">Zrušiť</button>
+                </div>
+            </form>
+        </section>
+
+    </article>
+</script>
+
+<script id="template-opinions" type="text/template">
+    <article id="artOpinions">
+        <h2>Názory návštevníkov</h2>
+
+        {{#opinions.length}}
+        {{#opinions}}
+        <section class="opinion">
+            <h3>{{name}} <i>({{createdDate}})</i></h3>
+            <p><strong>E-mail:</strong> {{email}}</p>
+            {{#imageUrl}}
+            <img src="{{imageUrl}}" alt="Obrázok od {{name}}" class="opinion-img">
+            {{/imageUrl}}
+            <p><strong>Spokojnosť:</strong> {{satisfactionText}}</p>
+
+            {{#interests}}
+            <p><strong>Záujmy:</strong> {{.}}</p>
+            {{/interests}}
+
+            <p><strong>Názor:</strong> {{feedbackText}}</p>
+            <p><em>{{willReturnMessage}}</em></p>
+        </section>
+        {{/opinions}}
+        {{/opinions.length}}
+
+        {{^opinions.length}}
+        <section class="opinion">
+            <p>Zatiaľ žiadne názory. Buďte prvý, kto pridá svoj názor!</p>
+        </section>
+        {{/opinions.length}}
+
+        <footer class="menuLink">
+            <a href="#menuTitle">Späť do menu</a>
+        </footer>
+    </article>
+</script>
+<script id="template-article-delete" type="text/template">
+    <article>
+        <h2>Potvrďte vymazanie článku</h2>
+        <p>Naozaj chcete vymazať článok <strong>{{title}}</strong>?</p>
+        <button id="btDeleteConfirm">Áno, vymazať</button>
+        <a href="{{backLink}}">Nie, zrušiť</a>
+    </article>
+</script>
+
+
+<script id="template-article-form" type="text/template">
+    <div class="article-form-container">
+        <h2>{{formTitle}}</h2>
+        <form id="articleForm">
+            <div class="form-group">
+                <label for="author">Autor</label>
+                <input type="text" id="author" value="{{author}}" placeholder="Andrii Rytskyi" />
+            </div>
+
+            <div class="form-group">
+                <label for="title">Názov článku <span class="required">*</span></label>
+                <input type="text" id="title" value="{{title}}" required placeholder="Zadajte názov článku" />
+            </div>
+
+            <div class="form-group">
+                <label for="imageLink">Obrázok (URL – voliteľné)</label>
+                <input type="url" id="imageLink" value="{{imageLink}}" placeholder="https://example.com/obrazok.jpg" />
+            </div>
+
+            <div class="form-group">
+                <label for="content">Obsah článku <span class="required">*</span></label>
+                <textarea id="content" required placeholder="Napíšte obsah článku... Podporovaný je aj HTML kód.">{{content}}</textarea>
+            </div>
+
+            <!-- tags are stored but must remain invisible in UI; keep hidden input -->
+            <input type="hidden" id="tags" value="{{tags}}" />
+
+            <div class="form-actions">
+                <button type="reset" class="btn btn-reset">Vymazať formulár</button>
+                <button type="submit" class="btn btn-primary">{{submitBtTitle}}</button>
+                <a href="{{backLink}}" class="btn btn-cancel">Zrušiť</a>
+            </div>
+        </form>
+    </div>
+</script>
+
+<script id="template-addOpinion" type="text/template">
+    <article id="artOpnFrm">
+        <h2>Pridajte svoj názor</h2>
+        <form id="feedback-form">
+            <div>
+                <label for="visitor-name">Meno <span class="required">*</span>:</label>
+                <input type="text" id="visitor-name" name="visitor-name" required>
+            </div>
+            <div>
+                <label for="visitor-email">E-mail <span class="required">*</span>:</label>
+                <input type="email" id="visitor-email" name="visitor-email" required>
+            </div>
+            <div>
+                <label for="image-url">URL obrázka (voliteľné):</label>
+                <input type="url" id="image-url" name="image-url" placeholder="https://example.com/obrazok.jpg">
+            </div>
+            <div>
+                <p>Vaša spokojnosť s modelmi Škoda <span class="required">*</span>:</p>
+                <label><input type="radio" name="satisfaction" value="high" required> Veľmi spokojný</label>
+                <label><input type="radio" name="satisfaction" value="medium"> Mierne spokojný</label>
+                <label><input type="radio" name="satisfaction" value="low"> Nie som spokojný</label>
+            </div>
+            <div>
+                <p>Čo vás zaujíma?</p>
+                <label><input type="checkbox" name="interest" value="Elektromobily Škoda"> Elektromobily</label>
+                <label><input type="checkbox" name="interest" value="Benzínové modely"> Benzínové modely</label>
+                <label><input type="checkbox" name="interest" value="Dieselové modely"> Dieselové modely</label>
+            </div>
+            <div>
+                <label for="feedback-text">Váš názor <span class="required">*</span>:</label>
+                <textarea id="feedback-text" name="feedback-text" rows="5" required></textarea>
+            </div>
+            <div>
+                <label for="keywords">Kľúčové slová (voliteľné):</label>
+                <input type="text" id="keywords" list="keyword-list">
+                <datalist id="keyword-list"></datalist>
+            </div>
+            <div>
+                <input type="checkbox" id="willReturnElm">
+                <label for="willReturnElm">Určite sa vrátim na túto stránku</label>
+            </div>
+            <div class="form-buttons">
+                <button type="submit">Odoslať názor</button>
+                <button type="reset">Vymazať</button>
+            </div>
+        </form>
+        <footer class="menuLink"><a href="#menuTitle">Späť do menu</a></footer>
+    </article>
+</script>
+
+<script id="mTmplOneOpinion" type="text/template">
+    <section class="opinion">
+        <h3>{{name}} <i>({{createdDate}})</i></h3>
+        <p><strong>E-mail:</strong> {{email}}</p>
+        {{#imageUrl}}<img src="{{imageUrl}}" alt="Obrázok od {{name}}" class="opinion-img">{{/imageUrl}}
+        <p><strong>Spokojnosť:</strong> {{satisfactionText}}</p>
+        {{#interests}}<p><strong>Záujmy:</strong> {{.}}</p>{{/interests}}
+        <p><strong>Názor:</strong> {{feedbackText}}</p>
+        <p><em>{{willReturnMessage}}</em></p>
+    </section>
+</script>
+<script id="template-articles-paginated" type="text/template">
+    <article id="artArticles">
+        <h2>Články</h2>
+
+        {{#articles}}
+        <section class="article-card">
+            <h3><a href="{{link}}">{{title}}</a></h3>
+            <p><strong>Autor:</strong> {{author}} | {{date}}</p>
+            <p>{{contentPreview}}</p>
+            <div class="article-body">
+                {{{content}}}
+            </div>
+            <!-- read-more opens full article page (fullLink) -->
+            <p><a href="{{fullLink}}" class="read-more">Čítať celý článok →</a></p>
+        </section>
+        {{/articles}}
+
+        {{^articles}}
+        <section class="article-card">
+            <p>Zatiaľ nie sú žiadne články.</p>
+        </section>
+        {{/articles}}
+
+        <!-- Пагинация -->
+        <nav class="pagination" aria-label="Stránkovanie článkov">
+            {{#pagination.hasPrev}}
+            <a href="#articles?page={{pagination.prevPage}}" class="btn-prev">← Predchádzajúca</a>
+            {{/pagination.hasPrev}}
+
+            <span class="page-info">Strana {{pagination.current}}</span>
+
+            {{#pagination.hasNext}}
+            <a href="#articles?page={{pagination.nextPage}}" class="btn-next">Nasledujúca →</a>
+            {{/pagination.hasNext}}
+        </nav>
+
+        <footer class="menuLink">
+            <a href="#welcome">Späť na úvod</a>
+        </footer>
+    </article>
+</script>
+<script>
+    // Funkcia na dekódovanie JWT tokenu
+    function decodeJwtResponse(token) {
+        var base64Url = token.split('.')[1];
+        var base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+        var jsonPayload = decodeURIComponent(window.atob(base64).split('').map(function(c) {
+            return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+        }).join(''));
+        return JSON.parse(jsonPayload);
+    }
+
+    // Callback po úspešnom prihlásení cez Google
+    function handleCredentialResponse(response) {
+        const responsePayload = decodeJwtResponse(response.credential);
+        console.log(responsePayload);
+
+        // Uložíme údaje používateľa do localStorage
+        const user = {
+            name: responsePayload.name || responsePayload.given_name,
+            email: responsePayload.email,
+            picture: responsePayload.picture|| 'https://via.placeholder.com/32?text=?'
+        };
+        localStorage.setItem("googleUser", JSON.stringify(user));
+        updateAuthUI();
+
+    }
+
+    // Funkcia na odhlásenie
+    function signOut() {
+        localStorage.removeItem("googleUser");
+        google.accounts.id.disableAutoSelect();
+        updateAuthUI();
+    }
+
+
+    function updateAuthUI() {
+        const rawUser = localStorage.getItem("googleUser");
+        const googleBtn = document.querySelector('.g_id_signin');
+        const userInfo = document.getElementById('user-info');
+
+        if (rawUser) {
+            const user = JSON.parse(rawUser);
+            if(googleBtn) googleBtn.style.display = 'none';
+            userInfo.style.display = 'flex';
+
+            document.getElementById('user-name').innerText = user.name;
+            document.getElementById('user-pic').src = user.picture;
+        } else {
+            if(googleBtn) googleBtn.style.display = 'block';
+            userInfo.style.display = 'none';
+        }
+    }
+
+    window.onload = function() {
+        updateAuthUI();
+    };
+</script>
+
+<script type="module" src="js/index.js"></script>
+</body>
+</html>
+
+

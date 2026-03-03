@@ -1,0 +1,65 @@
+@media print {
+  body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 12pt;
+    color: #000000;
+    background: #ffffff !important;
+    margin: 1cm;
+    line-height: 1.4;
+  }
+
+  header, nav, aside {
+    display: none;
+  }
+
+  main, article, section {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  h1, h2, h3 {
+    color: #000000;
+    font-family: "Times New Roman", Times, serif;
+  }
+
+  p {
+    font-family: "Times New Roman", Times, serif;
+    orphans: 2;
+    widows: 2;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th, td {
+    border: 1px solid #000000;
+    padding: 0.3cm;
+    text-align: left;
+  }
+
+  a {
+    color: #000000;
+    text-decoration: none;
+  }
+
+  img {
+    display: block;
+    max-width: 90% ;
+    height: auto ;
+    margin: 0 auto ;
+    max-height: 80vh ;
+    page-break-before: avoid;
+    page-break-after: avoid;
+    page-break-inside: avoid;
+    filter: grayscale(100%)
+  }
+
+  figure {
+    max-width: 90% ;
+    margin: 0 auto ;
+    padding: 0 ;
+  }
+}

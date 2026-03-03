@@ -1,0 +1,871 @@
+/* skoda-style.css – твій стиль, адаптований під SPA з хеш-роутером */
+@import url('https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&display=swap');
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    background: #f8f9fa;
+    color: #333;
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+header,
+main,
+footer {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+header {
+    background: #006633;
+    color: white;
+    text-align: center;
+    padding: 2rem 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+header h1 {
+    margin: 0.5rem 0;
+    font-size: 2.8rem;
+    font-weight: 700;
+}
+
+header p {
+    font-size: 1.2rem;
+    opacity: 0.95;
+}
+
+/* Dropdown меню */
+.menu {
+    margin-top: 1rem;
+}
+
+#menuTitle {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: none;
+    padding: 0.9rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#menuTitle:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+#menuIts {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    margin-top: 0.8rem;
+    overflow: hidden;
+
+    max-height: 0;              /* схлопнутий стан */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+
+    transition:
+            max-height 0.6s ease,
+            opacity 0.6s ease,
+            transform 0.6s ease;
+}
+
+#menuIts.mnShow {
+    max-height: 600px;          /* достатньо велике значення */
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#menuIts a {
+    display: block;
+    padding: 1rem 1.5rem;
+    color: #006633;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+#menuIts a:hover {
+    background: #e8f5e8;
+    padding-left: 2rem;
+    color: #004d26;
+}
+
+/* Підкреслення при hover */
+#menuIts a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 3px;
+    background: #006633;
+    transition: width 0.5s ease;
+    transform: translateX(-50%);
+}
+
+#menuIts a:hover::after {
+    width: 80%;
+}
+
+/* Основний контент */
+main#router-view {
+    flex: 1;
+    padding: 2rem 1rem;
+    background: white;
+    margin: 2rem auto;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    max-width: 1000px;
+    width: 100%;
+}
+
+article {
+    margin-bottom: 3rem;
+}
+
+h2 {
+    color: #006633;
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    position: relative;
+}
+
+h2::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: #006633;
+    margin: 0.8rem auto;
+    border-radius: 2px;
+}
+
+/* Список статей */
+.article-card {
+    background: #f9fff9;
+    padding: 1.8rem;
+    margin: 1.5rem 0;
+    border-radius: 12px;
+    border-left: 5px solid #006633;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.article-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 102, 51, 0.12);
+}
+
+.article-card a {
+    color: #006633;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.4rem;
+}
+
+.article-card a:hover {
+    text-decoration: underline;
+}
+
+/* Форма відгуку */
+#artOpnFrm form {
+    background: white;
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    max-width: 680px;
+    margin: 2rem auto;
+}
+
+#artOpnFrm h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+#artOpnFrm label {
+    display: block;
+    margin: 1.2rem 0 0.5rem;
+    font-weight: 600;
+    color: #004d26;
+}
+
+#artOpnFrm input[type="text"],
+#artOpnFrm input[type="email"],
+#artOpnFrm input[type="url"],
+#artOpnFrm textarea {
+    width: 100%;
+    padding: 0.9rem;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+#artOpnFrm input:focus,
+#artOpnFrm textarea:focus {
+    border-color: #006633;
+    box-shadow: 0 0 8px rgba(0, 102, 51, 0.2);
+    outline: none;
+}
+
+#artOpnFrm input:invalid:focus,
+#artOpnFrm textarea:invalid:focus {
+    border-color: #cc0000;
+}
+
+/* Кнопки форми */
+.form-buttons {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.form-buttons button {
+    padding: 0.9rem 2rem;
+    margin: 0 0.5rem;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.form-buttons button[type="submit"] {
+    background: #006633;
+    color: white;
+}
+
+.form-buttons button[type="reset"] {
+    background: #888;
+    color: white;
+}
+
+.form-buttons button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.form-buttons button[type="submit"]:hover {
+    background: #00994c;
+}
+
+/* Відгуки відвідувачів */
+.opinion {
+    background: #f9fff9;
+    padding: 1.8rem;
+    margin: 1.8rem 0;
+    border-radius: 12px;
+    border-left: 6px solid #006633;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease;
+}
+
+.opinion:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 102, 51, 0.12);
+}
+
+.opinion h3 {
+    margin: 0 0 0.8rem;
+    color: #006633;
+}
+
+.opinion-img {
+    max-width: 220px;
+    border-radius: 10px;
+    margin: 1rem 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 2rem;
+    background: #006633;
+    color: white;
+    font-size: 0.95rem;
+    margin-top: auto;
+}
+
+footer a {
+    color: #a8e6cf;
+    text-decoration: underline;
+}
+
+/* Спільні посилання "Назад до меню" */
+.menu {
+    margin-bottom: 0;          /* прибираємо нижній відступ */
+}
+
+main#router-view {
+    margin-top: 0.8rem;          /* звичайний відступ */
+    transition: margin-top 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Коли меню відкрите — плавно збільшуємо відступ під ним */
+.mnShow ~ main#router-view {
+    margin-top: 5rem;          /* або 4rem / 6rem — як тобі гарно */
+}
+
+
+/* Canvas логотип */
+#skodaText {
+    display: block;
+    margin: 2rem auto;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Адаптивність */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2.2rem;
+    }
+    main#router-view {
+        margin: 1rem;
+        padding: 1.5rem;
+    }
+    #artOpnFrm form {
+        padding: 2rem;
+    }
+}
+
+/* ────────────────────────
+   ТВОЇ ОРИГІНАЛЬНІ @media
+   (залишив 1-в-1, тільки виправив селектори під SPA)
+   ──────────────────────── */
+
+/* Мобільні пристрої (до 767px) */
+/*@media (max-width: 767px) {*/
+/*    body {*/
+/*        display: flex;*/
+/*        flex-direction: column;*/
+/*        margin: 0;*/
+/*        padding: 0;*/
+/*    }*/
+
+/*    header, main, footer {*/
+/*        max-width: 100%;*/
+/*        padding: 1rem;*/
+/*        margin: 0;*/
+/*    }*/
+
+/*    !* Кнопка меню на всю ширину *!*/
+/*    #menuTitle {*/
+/*        width: 100%;*/
+/*        border-radius: 0;*/
+/*        padding: 1rem;*/
+/*    }*/
+
+/*    !* Меню теж на всю ширину *!*/
+/*    #menuIts {*/
+/*        width: 100%;*/
+/*    }*/
+
+/*    !* Контент *!*/
+/*    main#router-view {*/
+/*        margin: 1rem 0;*/
+/*        padding: 2rem;   !* залишаємо як на ноутбуку *!*/
+/*        border-radius: 16px;*/
+/*    }*/
+
+/*    .article-card,*/
+/*    .opinion {*/
+/*        padding: 1.8rem; !* ті ж значення *!*/
+/*        margin: 1.5rem 0;*/
+/*    }*/
+
+/*    !* Форма *!*/
+/*    #artOpnFrm form {*/
+/*        padding: 3rem;   !* ті ж значення *!*/
+/*    }*/
+
+/*    #artOpnFrm input,*/
+/*    #artOpnFrm textarea {*/
+/*        font-size: 1rem; !* ті ж значення *!*/
+
+/*    }*/
+@media (max-width: 767px) {
+
+    /* ⛔ прибираємо flex-хаос */
+    body {
+        display: block;
+    }
+
+    /* 📐 прибираємо max-width */
+    header,
+    main,
+    footer {
+        max-width: 100%;
+        margin: 0;
+        padding: 1rem;
+    }
+
+    /* 🟢 Header */
+    header {
+        padding: 1.5rem 1rem;
+        text-align: center;
+    }
+
+    header h1 {
+        font-size: 1.9rem;
+        line-height: 1.2;
+    }
+
+    header p {
+        font-size: 1rem;
+    }
+
+    /* 🍔 Кнопка меню */
+    #menuTitle {
+        width: 100%;
+        border-radius: 12px;
+        margin-top: 1rem;
+    }
+
+    /* 📂 Dropdown меню */
+    #menuIts {
+        position: static;     /* ⬅ КЛЮЧОВЕ */
+        max-height: 0;
+        margin-top: 0.5rem;
+    }
+
+    #menuIts.mnShow {
+        max-height: 600px;
+    }
+
+    #menuIts a {
+        text-align: center;
+        padding: 1rem;
+    }
+
+    /* 📄 Основний контент */
+    main#router-view {
+        margin: 1rem 0;
+        padding: 1rem;
+        border-radius: 12px;
+    }
+
+    /* 📰 Картки */
+    .article-card,
+    .opinion {
+        padding: 1.2rem;
+        margin: 1rem 0;
+    }
+
+    /* ✍️ Форми */
+    #artOpnFrm form,
+    .article-form-container {
+        padding: 1.5rem;
+        margin: 1rem 0;
+    }
+
+    textarea {
+        min-height: 200px;
+    }
+
+    /* 🔐 Google login */
+    .auth-section {
+        justify-content: center;
+        padding-right: 0;
+        margin-top: 1rem;
+        flex-wrap: wrap;
+    }
+
+    #user-name {
+        font-size: 0.9rem;
+    }
+
+    /* 🔢 Пагінація */
+    .pagination a {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.95rem;
+    }
+
+    /* 🦶 Footer */
+    footer {
+        font-size: 0.85rem;
+        padding: 1.5rem 1rem;
+    }
+}
+/* Планшети та маленькі ноутбуки (768px – 1199px) */
+@media (min-width: 768px) {
+    body {
+        display: flex;
+        flex-wrap: wrap;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    header {
+        flex: 1 0 100%;
+    }
+
+    main#router-view {
+        flex: 3 0 70%;
+        padding-right: 2rem;
+    }
+
+    h1 { font-size: 3rem; }
+    h2 { font-size: 2rem; }
+}
+
+/* Великі екрани (від 1200px) */
+@media (min-width: 1200px) {
+    header, main, footer {
+        max-width: 1100px;
+    }
+
+    main#router-view {
+        max-width: 800px;          /* Обмеження ширини тексту для кращої читабельності */
+        margin: 0 auto;
+    }
+
+    .article-card,
+    .opinion {
+        padding: 2.5rem;
+    }
+}
+
+.pagination {
+    text-align: center;
+    margin: 3rem 0;
+    padding: 1rem;
+    font-size: 1.1rem;
+}
+
+.pagination a {
+    display: inline-block;
+    padding: 0.8rem 1.8rem;
+    margin: 0 0.5rem;
+    background: #006633;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.pagination a:hover {
+    background: #00994c;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+.page-info {
+    color: #006633;
+    font-weight: 600;
+    margin: 0 1rem;
+}
+
+
+/* ============================================= */
+/* СТИЛІ ДЛЯ ФОРМ РЕДАГУВАННЯ ТА ДОДАВАННЯ СТАТЕЙ */
+/* ============================================= */
+
+.article-form-container {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 2.5rem;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e0e0e0;
+}
+
+.article-form-container h2 {
+    text-align: center;
+    color: #006633;
+    font-size: 2.2rem;
+    margin-bottom: 2rem;
+    font-weight: 700;
+    position: relative;
+}
+
+.article-form-container h2::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: #006633;
+    margin: 12px auto 0;
+    border-radius: 2px;
+}
+
+.form-group {
+    margin-bottom: 1.8rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.6rem;
+    font-size: 1.05rem;
+}
+
+.form-group .required {
+    color: #c00;
+}
+
+.form-group input[type="text"],
+.form-group input[type="url"],
+.form-group textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    background-color: #fafafa;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #006633;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(0, 102, 51, 0.15);
+}
+
+.form-group textarea {
+    min-height: 320px;
+    resize: vertical;
+    font-family: inherit;
+    line-height: 1.6;
+}
+
+/* Кнопки у формі */
+.form-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+}
+
+.form-actions .btn {
+    padding: 14px 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    min-width: 160px;
+    text-align: center;
+}
+
+.form-actions .btn-primary {
+    background: #006633;
+    color: white;
+}
+
+.form-actions .btn-primary:hover {
+    background: #005522;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 102, 51, 0.3);
+}
+
+.form-actions .btn-reset {
+    background: #777;
+    color: white;
+}
+
+.form-actions .btn-reset:hover {
+    background: #555;
+}
+
+.form-actions .btn-cancel {
+    background: #f0f0f0;
+    color: #333;
+    border: 2px solid #ddd;
+}
+
+.form-actions .btn-cancel:hover {
+    background: #e0e0e0;
+}
+
+/* Підказки placeholder */
+::placeholder {
+    color: #999;
+    opacity: 1;
+}
+
+/* Адаптивність */
+@media (max-width: 768px) {
+    .article-form-container {
+        margin: 1rem;
+        padding: 2rem;
+        border-radius: 10px;
+    }
+
+    .article-form-container h2 {
+        font-size: 1.8rem;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+    }
+}
+
+
+.auth-section {
+    margin-top: 10px;
+    text-align: right;
+    padding-right: 20px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+}
+
+#g_id_signin {
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+#g_id_signin:hover {
+    transform: translateY(-2px);
+}
+
+#user-info {
+    display: none;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+#user-pic {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+#user-name {
+    font-weight: bold;
+    color: white;
+    font-size: 1rem;
+}
+
+#user-info button {
+    cursor: pointer;
+    padding: 5px 10px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+#user-info button:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.8rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 30px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* BACK */
+.btn-back,
+.btn-secondary {
+    background: #e8f5e8;
+    color: #006633;
+    border: 2px solid #006633;
+}
+
+.btn-back:hover,
+.btn-secondary:hover {
+    background: #006633;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* EDIT */
+.btn-edit {
+    background: #006633;
+    color: white;
+}
+
+.btn-edit:hover {
+    background: #00994c;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 102, 51, 0.3);
+}
+
+/* DELETE */
+.btn-delete {
+    background: #cc0000;
+    color: white;
+}
+
+.btn-delete:hover {
+    background: #a30000;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(204, 0, 0, 0.35);
+}
+
+/* ADD COMMENT */
+.btn-comment {
+    background: linear-gradient(135deg, #006633, #00994c);
+    color: white;
+}
+
+.btn-comment:hover {
+    background: linear-gradient(135deg, #00994c, #006633);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 102, 51, 0.35);
+}
+
+/* BUTTON GROUP */
+.article-actions,
+.comments-controls {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+}
+
+/* 📱 MOBILE */
+@media (max-width: 767px) {
+    .btn {
+        width: 100%;
+        padding: 0.9rem;
+        font-size: 1rem;
+    }
+}
